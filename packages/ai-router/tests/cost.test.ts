@@ -1,0 +1,3 @@
+import {describe,expect,it} from 'vitest';import{estimateModelCost}from'../src/cost';import type{ModelDescriptor}from'../src/contracts';
+const m:ModelDescriptor={key:'m',provider:'p',enabled:true,capabilities:['text'],contextWindowTokens:1000,maxOutputTokens:500,inputCostPerMillion:2,outputCostPerMillion:4,supportsStreaming:false,supportsJson:false};
+describe('model cost estimation',()=>{it('uses catalog prices',()=>expect(estimateModelCost(m,1000,500).estimatedUsd).toBe(0.004));it('rejects invalid token estimates',()=>expect(()=>estimateModelCost(m,-1,2)).toThrow('INVALID_TOKEN_ESTIMATE'));});

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0e"><meta name="description" content="ONLY GENIUS · entorno de demostración local e interactivo">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+  <title>ONLY GENIUS · Demo</title>
+</head>
+<body>
+  <div class="app-frame">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="ONLY GENIUS inicio"><span class="brand-mark">G</span><span><b>ONLY GENIUS</b><small>KNOWLEDGE ECOSYSTEM</small></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav" aria-label="Módulos principales">
+        <button class="nav-item active" data-view="home"><span>◈</span> Visión general</button>
+        <button class="nav-item" data-view="genius"><span>✳</span> GENIUS AI <i>DEMO</i></button>
+        <button class="nav-item" data-view="learning"><span>⌁</span> Learning Engine</button>
+        <button class="nav-item" data-view="research"><span>⌘</span> Research Lab</button>
+        <button class="nav-item" data-view="challenge"><span>◇</span> Challenge</button>
+        <button class="nav-item" data-view="arena"><span>◎</span> GENIUS OPEN ARENA <i>TEXT</i></button>
+      </nav>
+      <section class="language-preferences" aria-label="Preferencias de idioma">
+        <div class="workspace-label">IDIOMA · LANGUAGE</div>
+        <label for="preferred-language">Idioma de lectura</label>
+        <select id="preferred-language">
+          <option value="es">Español</option><option value="en">English</option><option value="pt-BR">Português (Brasil)</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="ru">Русский</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="vi">Tiếng Việt</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="ur">اردو</option><option value="th">ไทย</option><option value="sw">Kiswahili</option><option value="mr">मराठी</option><option value="pt-PT">Português (Portugal)</option>
+        </select>
+        <label class="language-check"><input type="checkbox" id="show-original-language" checked> Mostrar siempre el original</label>
+        <p>Preferencia guardada en este dispositivo. La traducción automática se activará al conectar el servicio de idiomas.</p>
+      </section>
+      <div class="sidebar-bottom"><div class="local-indicator"><span></span><div><b>Entorno local</b><small>Datos en este dispositivo</small></div></div><button class="text-button" id="clear-data">Borrar datos de demo</button></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><button class="mobile-menu" id="menu-toggle" aria-label="Abrir menú">☰</button><div class="crumb">ONLY GENIUS <span>/</span> <b id="current-section">OVERVIEW</b></div><div class="top-actions"><span class="demo-pill"><span></span> DEMO INTERACTIVA</span><button class="avatar" title="Perfil de demostración">OG</button></div></header>
+      <div class="content" id="view-root">
+        <section class="hero-block"><div class="eyebrow">THE KNOWLEDGE OPERATING SYSTEM</div><h1>El conocimiento<br><em>evoluciona.</em></h1><p class="lead">Un espacio para pensar mejor, aprender con intención, investigar con rigor y poner las ideas a prueba.</p><div class="hero-actions"><button class="primary" data-go="genius">Iniciar GENIUS AI <span>→</span></button><button class="quiet" data-go="research">Explorar Research Lab</button></div><div class="hero-foot"><span class="pulse"></span> PROTOTIPO FUNCIONAL · MODO LOCAL SIN PROVEEDOR IA</div></section>
+        <section class="section-block"><div class="section-heading"><div><div class="eyebrow">YOUR INTELLIGENCE WORKSPACE</div><h2>Un ecosistema. Diferentes formas de pensar.</h2></div><span class="section-count">05 MÓDULOS</span></div>
+          <div class="module-grid">
+            <button class="module-card" data-go="genius"><span class="module-icon">✳</span><span class="module-kicker">01 / THINK</span><b>GENIUS AI</b><p>Explora preguntas, organiza ideas y convierte problemas en próximos pasos.</p><span class="card-link">Abrir módulo ↗</span></button>
+            <button class="module-card" data-go="learning"><span class="module-icon">⌁</span><span class="module-kicker">02 / LEARN</span><b>LEARNING ENGINE</b><p>Practica habilidades, recibe retroalimentación y mejora mediante iteraciones.</p><span class="card-link">Abrir módulo ↗</span></button>
+            <button class="module-card" data-go="research"><span class="module-icon">⌘</span><span class="module-kicker">03 / DISCOVER</span><b>RESEARCH LAB</b><p>Formula hipótesis, reúne evidencia y conserva preguntas abiertas.</p><span class="card-link">Abrir módulo ↗</span></button>
+            <button class="module-card" data-go="challenge"><span class="module-icon">◇</span><span class="module-kicker">04 / CHALLENGE</span><b>GENIUS CHALLENGE</b><p>Somete tu razonamiento a prueba sin confundir puntos con conocimiento.</p><span class="card-link">Abrir módulo ↗</span></button>
+          </div>
+        </section>
+        <section class="notice-strip"><span>ⓘ</span><p><b>Transparencia del prototipo.</b> Esta versión funciona sin cuentas, backend ni claves. Las respuestas de GENIUS AI y las evaluaciones son simulaciones locales; no se conectan a GPT, Claude ni Gemini. Tu información se guarda únicamente en el almacenamiento de este navegador.</p></section>
+      </div>
+      <footer class="footer"><span>ONLY GENIUS © 2026</span><span>MATTE BLACK · CHAMPAGNE GOLD</span><span>LOCAL PREVIEW 0.1</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="engine.js"></script><script src="app.js"></script>
+</body></html>

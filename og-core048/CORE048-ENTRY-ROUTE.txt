@@ -1,0 +1,14 @@
+ONLY GENIUS — CORE-048 ENTRY ROUTE
+
+Change:
+- The root route / now redirects to /dashboard/ai.
+- The standalone only-genius-demo.html remains available as a separate prototype, but is no longer the application entry point.
+- Unauthenticated users should be redirected by the dashboard route to /login when Supabase is configured.
+
+Apply from the project root:
+  unzip -o ~/storage/downloads/only-genius-core048-entry-route.zip -d ~/only-genius
+
+Then run:
+  pnpm build
+
+This patch does not modify Supabase, environment files, credentials, or application data.

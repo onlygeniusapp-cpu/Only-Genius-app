@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const engine = require('../public/only-genius-demo/engine.js');
+const reply = engine.respond('Quiero investigar una hipótesis sobre educación');
+assert.match(reply, /investigación/i);
+assert.match(reply, /modo de demostración local/i);
+const score = engine.scoreText('Propongo esta acción porque existe evidencia en el estudio. Por ejemplo, podemos revisar el caso.');
+assert.equal(score.max, 15);
+assert.ok(score.dimensions.find((item) => item.key === 'razonamiento').score > 0);
+assert.ok(score.dimensions.find((item) => item.key === 'evidencia').score > 0);
+assert.ok(score.dimensions.find((item) => item.key === 'ejemplos').score > 0);
+assert.throws(() => engine.createResearchRecord({ question: ' ' }), /obligatoria/);
+const record = engine.createResearchRecord({ title: 'Prueba', question: '¿Qué ocurre?', evidence: [{ claim: 'Dato', source: 'Informe', polarity: 'against' }] });
+assert.equal(record.evidence[0].polarity, 'against');
+assert.equal(record.title, 'Prueba');
+console.log('CORE-036 demo engine: 6 assertions passed.');

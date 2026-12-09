@@ -1,0 +1,3 @@
+select tablename,rowsecurity from pg_tables where schemaname='public' and tablename in ('conversations','conversation_members','conversation_messages','conversation_attachments','conversation_exports') order by tablename;
+select schemaname,tablename,policyname,roles,cmd from pg_policies where schemaname='public' and (tablename like 'conversation_%' or tablename='conversations') order by tablename,policyname;
+select table_name,privilege_type from information_schema.role_table_grants where table_schema='public' and grantee='anon' and table_name in ('conversations','conversation_members','conversation_messages','conversation_attachments','conversation_exports');

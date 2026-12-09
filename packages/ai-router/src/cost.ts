@@ -1,0 +1,2 @@
+import type { ModelDescriptor } from './contracts';
+export function estimateModelCost(model:ModelDescriptor,inputTokens:number,outputTokens:number){if(![inputTokens,outputTokens].every(n=>Number.isSafeInteger(n)&&n>=0))throw new Error('INVALID_TOKEN_ESTIMATE');const estimatedUsd=(inputTokens*model.inputCostPerMillion+outputTokens*model.outputCostPerMillion)/1_000_000;if(!Number.isFinite(estimatedUsd)||estimatedUsd<0)throw new Error('INVALID_MODEL_PRICE');return{inputTokens,outputTokens,estimatedUsd};}

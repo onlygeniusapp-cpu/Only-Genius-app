@@ -1,0 +1,6 @@
+{
+  "name": "@only-genius/worker",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": { "dev": "node --watch src/index.mjs", "start": "node src/index.mjs" }
+}
