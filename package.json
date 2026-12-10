@@ -23,6 +23,9 @@
     "check:core038-server": "node scripts/check-core038-server.mjs",
     "test:arena-workspace": "node scripts/test-arena-workspace.mjs"
   },
+  "dependencies": {
+    "zod": "^3.24.2"
+  },
   "devDependencies": {
     "@types/node": "^22.13.10",
     "@types/react": "^19.0.10",

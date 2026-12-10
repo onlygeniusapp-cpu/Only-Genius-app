@@ -1,16 +1,17 @@
-import { strict as assert } from 'node:assert';
-import { test } from 'node:test';
+import { describe, expect, it } from 'vitest';
 import { assertIdempotencyKey, validateQuantity } from '../src/idempotency';
 
-test('accepts a sufficiently strong idempotency key', () => {
-  assert.equal(assertIdempotencyKey('req:2026-abc-123456'), 'req:2026-abc-123456');
-});
-test('rejects short or malformed keys', () => {
-  assert.throws(() => assertIdempotencyKey('short'), /INVALID_IDEMPOTENCY_KEY/);
-  assert.throws(() => assertIdempotencyKey('bad key with spaces'), /INVALID_IDEMPOTENCY_KEY/);
-});
-test('accepts positive finite usage quantities only', () => {
-  assert.equal(validateQuantity(0.5), 0.5);
-  assert.throws(() => validateQuantity(0), /INVALID_USAGE_QUANTITY/);
-  assert.throws(() => validateQuantity(Number.NaN), /INVALID_USAGE_QUANTITY/);
+describe('billing idempotency', () => {
+  it('accepts a sufficiently strong idempotency key', () => {
+    expect(assertIdempotencyKey('req:2026-abc-123456')).toBe('req:2026-abc-123456');
+  });
+  it('rejects short or malformed keys', () => {
+    expect(() => assertIdempotencyKey('short')).toThrow('INVALID_IDEMPOTENCY_KEY');
+    expect(() => assertIdempotencyKey('bad key with spaces')).toThrow('INVALID_IDEMPOTENCY_KEY');
+  });
+  it('accepts positive finite usage quantities only', () => {
+    expect(validateQuantity(0.5)).toBe(0.5);
+    expect(() => validateQuantity(0)).toThrow('INVALID_USAGE_QUANTITY');
+    expect(() => validateQuantity(Number.NaN)).toThrow('INVALID_USAGE_QUANTITY');
+  });
 });

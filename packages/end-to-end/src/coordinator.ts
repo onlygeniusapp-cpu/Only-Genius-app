@@ -48,6 +48,10 @@ export class EndToEndCoordinator {
         status: requiresHumanApproval ? 'awaiting_approval' as const : step.dependsOn.length ? 'blocked' as const : 'ready' as const,
       });
     }
+    // Approval is a pipeline-level gate: no step may become runnable until approval is granted.
+    if (awaitingApproval) {
+      for (const step of steps) step.status = 'awaiting_approval';
+    }
     const timestamp = this.now();
     if (!Number.isFinite(Date.parse(timestamp))) throw new Error('invalid_clock');
     const run: PipelineRun = {

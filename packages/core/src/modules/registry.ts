@@ -1,5 +1,5 @@
 export type ModuleStatus = 'specified' | 'scaffolded' | 'integrated' | 'enabled' | 'disabled';
-export type ModuleDependency = 'identity' | 'access' | 'api' | 'ai-router' | 'agents' | 'memory' | 'knowledge' | 'files' | 'events' | 'notifications' | 'billing' | 'safety' | 'observability';
+export type ModuleDependency = 'identity' | 'access' | 'api' | 'ai-router' | 'agents' | 'memory' | 'knowledge' | 'files' | 'events' | 'notifications' | 'billing' | 'safety' | 'observability' | 'learning';
 
 export interface ModuleDefinition {
   key: string;

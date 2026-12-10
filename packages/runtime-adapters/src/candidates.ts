@@ -21,7 +21,7 @@ export const runtimeCandidates: RuntimeDescriptor[] = [
     sourceCommit: '1a028f5a3972b67dd8d8752f882113d475e7ec4c', license: 'Apache-2.0',
     trust: 'reviewed',
     capabilities: ['text.generate', 'tools.propose', 'structured.extract', 'speech.transcribe', 'vision.understand', 'embeddings.create', 'health.check'],
-    platforms: ['android', 'ios', 'windows', 'macos', 'linux', 'server'],
+    platforms: ['ios', 'windows', 'macos', 'linux', 'server'],
     localOnly: true, telemetryCanBeDisabled: true, requiresNetworkForFirstRun: true,
     notes: [
       'Needle tool calling/structured extraction, Whistle transcription and Mirage image understanding are distinct capabilities, not proof of general deep reasoning.',

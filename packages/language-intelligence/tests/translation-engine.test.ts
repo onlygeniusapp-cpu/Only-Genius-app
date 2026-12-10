@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { TranslationEngine } from '../src/engine';
-import type { TranslationCache, TranslationProvider, TranslationProviderRegistry } from '../src/engine';
-import type { TranslationPolicy, TranslationRequest, TranslationResult } from '../src/contracts';
+import type { TranslationCache, TranslationProviderRegistry } from '../src/engine';
+import type { TranslationPolicy, TranslationProvider, TranslationRequest, TranslationResult } from '../src/contracts';
 
 const policy: TranslationPolicy = {
   enabled: true, allowedProviders: ['mock'], allowExternalProcessing: true,
